@@ -1,0 +1,152 @@
+{
+  "generated_at_utc": "2026-12-16T15:51:53.474Z",
+  "prompt_version": "v8-strict-measured-2026-12",
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "all_passed": true
+  },
+  "checks": [
+    {
+      "id": "NEG-01",
+      "category": "negative",
+      "description": "Rejects LLM targets & indicators with missing or fabricated evidence_ids",
+      "passed": true,
+      "details": "allClaimsInvalid=true, rejectedTargets=2, rejectedIndicators=1"
+    },
+    {
+      "id": "NEG-02",
+      "category": "negative",
+      "description": "Strips forbidden certainty words (بؤرة / هدف) from unverified LLM labels",
+      "passed": true,
+      "details": "\"مؤشر تقديري تجويف أثري مؤكد\" | \"احتمال تقديري معدني رئيسي\""
+    },
+    {
+      "id": "POS-01",
+      "category": "positive",
+      "description": "Accepts claims backed strictly by real catalog evidence IDs",
+      "passed": true,
+      "details": "validIds=[EV-DEM-01, EV-DEM-02, EV-MOIST-01, EV-PROXY-01, EV-PLACE-01, EV-IMG-01, EV-IMG-02]"
+    },
+    {
+      "id": "POS-02",
+      "category": "positive",
+      "description": "Separates provenance cleanly into measured / modeled / llm_estimate",
+      "passed": true,
+      "details": "measured=5, modeled=3, llm_estimate=4"
+    },
+    {
+      "id": "POS-03",
+      "category": "positive",
+      "description": "Explicitly flags moisture-derived NDVI/NDMI as non-spectral proxy when Sentinel-2 is unavailable",
+      "passed": true,
+      "details": "ndviSource=moisture_proxy_non_spectral, ndmiSource=moisture_proxy_non_spectral"
+    },
+    {
+      "id": "POS-04",
+      "category": "positive",
+      "description": "Promotes live Copernicus Sentinel-2 L2A NDVI/NDMI to measured tier with EV-S2-01 catalog citation",
+      "passed": true,
+      "details": "hasEvS2=true, ndviLive=0.148, ndmiLive=-0.066"
+    },
+    {
+      "id": "VOID-01",
+      "category": "negative",
+      "description": "Void Prospectivity Engine returns 0 candidates on completely flat uniform terrain",
+      "passed": true,
+      "details": "candidates=0, maxCombined=0%"
+    },
+    {
+      "id": "VOID-02",
+      "category": "positive",
+      "description": "Emits EV-S2-GRID-01 and detects real measured surface anomalies on strong DEM sink + Sentinel-2 contrast",
+      "passed": true,
+      "details": "hasEvS2Grid=true, candidates=1, top=backfilled_corridor (94%)"
+    },
+    {
+      "id": "VOID-03",
+      "category": "negative",
+      "description": "Rolling hillside returns 0 candidates and no candidate ever fabricates military bunker/tomb labels or underground heightM",
+      "passed": true,
+      "details": "hillsideCandidates=0, hasForbiddenLabelsOrHeight=false"
+    },
+    {
+      "id": "VOID-04",
+      "category": "positive",
+      "description": "Void Prospectivity Engine integrates measured ERA5-Land deep soil moisture (EV-MOIST-01) in candidate provenance",
+      "passed": true,
+      "details": "citesDeepMoisture=true"
+    },
+    {
+      "id": "GOLD-01",
+      "category": "negative",
+      "description": "Mineral Engine returns 0 targets and 0 spectral vein score when live Sentinel-2 is unavailable (zero random/hash veins)",
+      "passed": true,
+      "details": "targets=0, peakVein=0%"
+    },
+    {
+      "id": "GOLD-02",
+      "category": "positive",
+      "description": "Mineral Engine detects real bare-rock alteration anomalies strictly from live Sentinel-2 L2A bands + DEM + deep moisture",
+      "passed": true,
+      "details": "targets=6, peakVein=95%, peakPlacer=95%"
+    },
+    {
+      "id": "CAL-01",
+      "category": "negative",
+      "description": "Physical Calibration rejects fabricated/uncorroborated targets on flat uniform terrain (0 pass strict measured filter)",
+      "passed": true,
+      "details": "passed=0, filteredOut=1, status=uncorroborated_estimate"
+    },
+    {
+      "id": "CAL-02",
+      "category": "positive",
+      "description": "Physical Calibration corroborates real measured DEM sink + ERA5-Land deep moisture + live Sentinel-2 anomaly",
+      "passed": true,
+      "details": "passed=1, sink=2.8m, checks=3/3"
+    },
+    {
+      "id": "CAL-03",
+      "category": "negative",
+      "description": "Fusion filter strictly strips unmeasured targets even if report has high modeled voidProbabilityPct or mineral text",
+      "passed": true,
+      "details": "strictFilteredCount=0, thermalMatch=false, spectralMatch=false"
+    },
+    {
+      "id": "CTR-01",
+      "category": "contract",
+      "description": "Eliminates silent static moisture fallback (42% / 23°C) in server.ts",
+      "passed": true,
+      "details": "hasStaticMoistureFallback=false"
+    },
+    {
+      "id": "CTR-02",
+      "category": "contract",
+      "description": "Eliminates circular LLM hint injection into physical thermal/InSAR grids",
+      "passed": true,
+      "details": "hasCircularHintBoost=false"
+    },
+    {
+      "id": "CTR-03",
+      "category": "contract",
+      "description": "Replaces ephemeral /tmp cache paths with persistent CACHE_DIR",
+      "passed": true,
+      "details": "hasTmpCachePath=false"
+    },
+    {
+      "id": "CTR-04",
+      "category": "contract",
+      "description": "Implements structured API error codes (UPSTREAM_DATA_UNAVAILABLE, EVIDENCE_VALIDATION_FAILED, LLM_NOT_CONFIGURED)",
+      "passed": true,
+      "details": "promptVersion=v8-strict-measured-2026-12"
+    },
+    {
+      "id": "CTR-05",
+      "category": "contract",
+      "description": "Eliminates deterministicHash fake veins in goldProspectivity.ts and LLM void-vis injection / military bunker fabrication in server.ts",
+      "passed": true,
+      "details": "hasNoRandomHashInGold=true, hasNoVoidLlmInjection=true"
+    }
+  ]
+}

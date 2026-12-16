@@ -1,0 +1,618 @@
+{
+  "generated_at_utc": "2026-12-15T03:24:00.034Z",
+  "spec_preset": "SPEC_6.2_FULL_200_DET_500_NULL_PLUS_NON_INVERSE_CRIME",
+  "pipeline_version": "1.0.0-phase1-microgravity",
+  "random_seed": 20260415,
+  "elapsed_ms": 78774,
+  "config": {
+    "depths_m": [
+      4,
+      8,
+      12,
+      15
+    ],
+    "radius_m": 2,
+    "noise_levels_mgal": [
+      0.005,
+      0.01
+    ],
+    "shapes": [
+      "sphere",
+      "cylinder",
+      "prism"
+    ],
+    "detection_trials_per_cell": 200,
+    "null_trials_per_noise": 500,
+    "cross_model_trials": 40,
+    "grid_size_m": 24,
+    "spacing_m": 2.4,
+    "random_seed": 20260415
+  },
+  "cells": [
+    {
+      "shape": "sphere",
+      "depth_m": 4,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.03215082883337667,
+      "snr_peak": 6.4301657666753345,
+      "trials": 200,
+      "detected_count": 200,
+      "detection_rate_pct": 100,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 0.4739099164345808,
+      "p90_loc_error_m": 0.8697823642942665,
+      "median_depth_error_pct": 13.324232669802827,
+      "median_mass_error_pct": 25.19077424242907,
+      "meets_spec_criteria": true
+    },
+    {
+      "shape": "sphere",
+      "depth_m": 4,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.03215082883337667,
+      "snr_peak": 3.2150828833376672,
+      "trials": 200,
+      "detected_count": 193,
+      "detection_rate_pct": 96.5,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 0.8921095924502233,
+      "p90_loc_error_m": 1.9401880026336238,
+      "median_depth_error_pct": 26.127324342578696,
+      "median_mass_error_pct": 40.585503244966254,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "sphere",
+      "depth_m": 8,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.008037707208344168,
+      "snr_peak": 1.6075414416688336,
+      "trials": 200,
+      "detected_count": 83,
+      "detection_rate_pct": 41.5,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 2.512716620021711,
+      "p90_loc_error_m": 8.505302138827199,
+      "median_depth_error_pct": 69.60021315161778,
+      "median_mass_error_pct": 87.0061470042887,
+      "meets_spec_criteria": false
+    },
+    {
+      "shape": "sphere",
+      "depth_m": 8,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.008037707208344168,
+      "snr_peak": 0.8037707208344168,
+      "trials": 200,
+      "detected_count": 40,
+      "detection_rate_pct": 20,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 4.968237041382373,
+      "p90_loc_error_m": 14.63881084636685,
+      "median_depth_error_pct": 77.74084208552318,
+      "median_mass_error_pct": 74.93784410788112,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "sphere",
+      "depth_m": 12,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.00357231431481963,
+      "snr_peak": 0.714462862963926,
+      "trials": 200,
+      "detected_count": 36,
+      "detection_rate_pct": 18,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 7.391540181069588,
+      "p90_loc_error_m": 13.514414623764953,
+      "median_depth_error_pct": 76.23751333171212,
+      "median_mass_error_pct": 85.22681545087433,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "sphere",
+      "depth_m": 12,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.00357231431481963,
+      "snr_peak": 0.357231431481963,
+      "trials": 200,
+      "detected_count": 36,
+      "detection_rate_pct": 18,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 8.99306847166816,
+      "p90_loc_error_m": 13.072420455419433,
+      "median_depth_error_pct": 79.52263945686259,
+      "median_mass_error_pct": 70.54303657530973,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "sphere",
+      "depth_m": 15,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.0022862811614845634,
+      "snr_peak": 0.45725623229691265,
+      "trials": 200,
+      "detected_count": 42,
+      "detection_rate_pct": 21,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 8.16621604394462,
+      "p90_loc_error_m": 14.612150649926544,
+      "median_depth_error_pct": 89.99834243257257,
+      "median_mass_error_pct": 86.67288237819247,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "sphere",
+      "depth_m": 15,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.0022862811614845634,
+      "snr_peak": 0.22862811614845632,
+      "trials": 200,
+      "detected_count": 34,
+      "detection_rate_pct": 17,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 9.61035112052939,
+      "p90_loc_error_m": 14.152094618258905,
+      "median_depth_error_pct": 89.99769151966808,
+      "median_mass_error_pct": 73.81043295936476,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "cylinder",
+      "depth_m": 4,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.020160399617663655,
+      "snr_peak": 4.032079923532731,
+      "trials": 200,
+      "detected_count": 200,
+      "detection_rate_pct": 100,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 0.7466036193619372,
+      "p90_loc_error_m": 1.4608061241902228,
+      "median_depth_error_pct": 41.58893332436331,
+      "median_mass_error_pct": 50.54997476728869,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "cylinder",
+      "depth_m": 4,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.020160399617663655,
+      "snr_peak": 2.0160399617663654,
+      "trials": 200,
+      "detected_count": 146,
+      "detection_rate_pct": 73,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 1.6973607124666203,
+      "p90_loc_error_m": 4.345802828882797,
+      "median_depth_error_pct": 48.77095234459793,
+      "median_mass_error_pct": 68.52398532808567,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "cylinder",
+      "depth_m": 8,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.006838047307421382,
+      "snr_peak": 1.3676094614842762,
+      "trials": 200,
+      "detected_count": 75,
+      "detection_rate_pct": 37.5,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 3.575604306488905,
+      "p90_loc_error_m": 13.704123655708628,
+      "median_depth_error_pct": 63.19488299989685,
+      "median_mass_error_pct": 85.80742407228254,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "cylinder",
+      "depth_m": 8,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.006838047307421382,
+      "snr_peak": 0.6838047307421381,
+      "trials": 200,
+      "detected_count": 32,
+      "detection_rate_pct": 16,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 7.480432860409755,
+      "p90_loc_error_m": 17.247396619577984,
+      "median_depth_error_pct": 74.37792660147454,
+      "median_mass_error_pct": 74.46965119865888,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "cylinder",
+      "depth_m": 12,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.003304188345077528,
+      "snr_peak": 0.6608376690155057,
+      "trials": 200,
+      "detected_count": 31,
+      "detection_rate_pct": 15.5,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 5.469981667134707,
+      "p90_loc_error_m": 13.08986150117381,
+      "median_depth_error_pct": 83.15735242235122,
+      "median_mass_error_pct": 87.07435757544883,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "cylinder",
+      "depth_m": 12,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.003304188345077528,
+      "snr_peak": 0.33041883450775283,
+      "trials": 200,
+      "detected_count": 37,
+      "detection_rate_pct": 18.5,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 7.45008436316215,
+      "p90_loc_error_m": 12.566084826373672,
+      "median_depth_error_pct": 83.80226458951286,
+      "median_mass_error_pct": 75.55455403987537,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "cylinder",
+      "depth_m": 15,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.0021720864477695646,
+      "snr_peak": 0.4344172895539129,
+      "trials": 200,
+      "detected_count": 36,
+      "detection_rate_pct": 18,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 8.033093618060239,
+      "p90_loc_error_m": 15.976902765548445,
+      "median_depth_error_pct": 89.981146813212,
+      "median_mass_error_pct": 87.55804647796626,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "cylinder",
+      "depth_m": 15,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.0021720864477695646,
+      "snr_peak": 0.21720864477695645,
+      "trials": 200,
+      "detected_count": 26,
+      "detection_rate_pct": 13,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 8.32311826803777,
+      "p90_loc_error_m": 16.68099217723907,
+      "median_depth_error_pct": 88.63953464254402,
+      "median_mass_error_pct": 70.78657148444219,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "prism",
+      "depth_m": 4,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.027730249025668317,
+      "snr_peak": 5.546049805133663,
+      "trials": 200,
+      "detected_count": 200,
+      "detection_rate_pct": 100,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 0.4822004313472603,
+      "p90_loc_error_m": 0.9388831725828919,
+      "median_depth_error_pct": 16.788599892806587,
+      "median_mass_error_pct": 28.695933685461377,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "prism",
+      "depth_m": 4,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.027730249025668317,
+      "snr_peak": 2.7730249025668314,
+      "trials": 200,
+      "detected_count": 186,
+      "detection_rate_pct": 93,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 1.0933956115795676,
+      "p90_loc_error_m": 2.107628023898628,
+      "median_depth_error_pct": 33.571760490756496,
+      "median_mass_error_pct": 53.55352435537188,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "prism",
+      "depth_m": 8,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.007744300813854675,
+      "snr_peak": 1.5488601627709349,
+      "trials": 200,
+      "detected_count": 84,
+      "detection_rate_pct": 42,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 2.4967994692063296,
+      "p90_loc_error_m": 9.929376819161282,
+      "median_depth_error_pct": 73.57094831145992,
+      "median_mass_error_pct": 84.99981753798586,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "prism",
+      "depth_m": 8,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.007744300813854675,
+      "snr_peak": 0.7744300813854674,
+      "trials": 200,
+      "detected_count": 37,
+      "detection_rate_pct": 18.5,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 4.679702437021606,
+      "p90_loc_error_m": 13.664310980410129,
+      "median_depth_error_pct": 79.04831674245499,
+      "median_mass_error_pct": 75.40002887063088,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "prism",
+      "depth_m": 12,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.003513910904861224,
+      "snr_peak": 0.7027821809722448,
+      "trials": 200,
+      "detected_count": 36,
+      "detection_rate_pct": 18,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 6.546219991680957,
+      "p90_loc_error_m": 13.938405840830379,
+      "median_depth_error_pct": 82.7980303189413,
+      "median_mass_error_pct": 86.0674864385622,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "prism",
+      "depth_m": 12,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.003513910904861224,
+      "snr_peak": 0.3513910904861224,
+      "trials": 200,
+      "detected_count": 31,
+      "detection_rate_pct": 15.5,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 8.698603855445949,
+      "p90_loc_error_m": 14.889492753846277,
+      "median_depth_error_pct": 87.48997659879997,
+      "median_mass_error_pct": 73.96795375900813,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "prism",
+      "depth_m": 15,
+      "radius_m": 2,
+      "noise_mgal": 0.005,
+      "peak_signal_mgal": 0.0022623133414269277,
+      "snr_peak": 0.4524626682853855,
+      "trials": 200,
+      "detected_count": 27,
+      "detection_rate_pct": 13.5,
+      "empirical_far_pct": 2.8000000000000003,
+      "empirical_far_ci95_pct": [
+        1.3628058600839217,
+        5.665777612286046
+      ],
+      "false_alarm_rate_per_km2": 48.611111111111114,
+      "median_loc_error_m": 7.8759127486594815,
+      "p90_loc_error_m": 14.052228740608474,
+      "median_depth_error_pct": 88.79664272500091,
+      "median_mass_error_pct": 88.0766521949688,
+      "meets_spec_criteria": null
+    },
+    {
+      "shape": "prism",
+      "depth_m": 15,
+      "radius_m": 2,
+      "noise_mgal": 0.01,
+      "peak_signal_mgal": 0.0022623133414269277,
+      "snr_peak": 0.22623133414269275,
+      "trials": 200,
+      "detected_count": 32,
+      "detection_rate_pct": 16,
+      "empirical_far_pct": 3.2,
+      "empirical_far_ci95_pct": [
+        1.630236549364963,
+        6.186240283408649
+      ],
+      "false_alarm_rate_per_km2": 55.55555555555556,
+      "median_loc_error_m": 10.570310847882919,
+      "p90_loc_error_m": 14.319162360485096,
+      "median_depth_error_pct": 89.99156993487706,
+      "median_mass_error_pct": 75.97799959866362,
+      "meets_spec_criteria": null
+    }
+  ],
+  "cross_model_generalization": {
+    "trials": 40,
+    "null_clutter_trials": 80,
+    "forward_generator": "Independent 3D irregular karst voxel quadrature (triaxial dome + side gallery, heterogeneous density -1950 to -2380 kg/m³)",
+    "noise_and_drift_model": "White 5 µGal + unmodeled cubic regional tilt + spatially correlated soil clutter (±1.8 µGal)",
+    "true_centroid_depth_m": 5.5,
+    "detected_count": 40,
+    "detection_rate_pct": 100,
+    "median_loc_error_m": 0.93,
+    "p90_loc_error_m": 1.518,
+    "median_depth_error_pct": 20.2,
+    "cluttered_null_far_pct": 12.5,
+    "cluttered_null_far_ci95_pct": [
+      6.9,
+      21.5
+    ],
+    "passed": true,
+    "methodology_ar": "اختبار تعميم مستقل خارج النموذج (Non-Inverse-Crime): تُولَّد الإشارة من تجويف كارستي غير منتظم ثلاثي الأبعاد عبر تكامل فوكسل مباشر مع انجراف تكعيبي وضوضاء تربة مترابطة مكانياً، ثم تُعكَس عمياءً بنواة الكرة وكثير الحدود التربيعي لقياس الصمود الحقيقي."
+  },
+  "acceptance_checks": [
+    {
+      "criterion_ar": "إنذار كاذب تجريبي خارج العينة ≤ 5% (أو ضمن فاصل ثقة 95%)",
+      "target": "≤ 5.0% (مع 95% CI)",
+      "observed": "3.2% [95% CI: 1.6%–6.2%]",
+      "passed": true
+    },
+    {
+      "criterion_ar": "نسبة الكشف ≥ 80% للكرة (R ≥ 2 م، عمق ≤ 8 م، ضجيج ≤ 5 µGal)",
+      "target": "≥ 80.0%",
+      "observed": "41.5%",
+      "passed": false
+    },
+    {
+      "criterion_ar": "خطأ الموقع الوسيط ≤ 0.5 م في الحالات المكشوفة (النافذة الأساسية)",
+      "target": "≤ 0.50 م",
+      "observed": "2.51 م",
+      "passed": false
+    },
+    {
+      "criterion_ar": "خطأ العمق الوسيط ≤ 15% في الحالات المكشوفة (النافذة الأساسية)",
+      "target": "≤ 15.0%",
+      "observed": "69.6%",
+      "passed": false
+    },
+    {
+      "criterion_ar": "تعميم مستقل خارج النموذج (Non-Inverse-Crime: فوكسل غير منتظم + ضوضاء تربة مترابطة)",
+      "target": "كشف ≥ 75% · خطأ موقع ≤ 1.0 م · عمق ≤ 22%",
+      "observed": "كشف 100% · موقع 0.93 م · عمق 20.2% · إنذار كاذب مع تربة مترابطة 12.5%",
+      "passed": true
+    }
+  ],
+  "overall_passed": false,
+  "notes": [
+    "تم تقييم 24 إعداداً (200 تجربة كشف لكل إعداد و 500 تجربة خالية لكل مستوى ضجيج) بالإضافة إلى 40 تجربة تعميم مستقل خارج النموذج باستخدام البذرة 20260415.",
+    "ملاحظة فيزيائية صريحة: عند عمق 12–15 م لكتلة فراغية بنصف قطر 2 م فقط (شذوذ ذروي ~1–2 µGal)، ينخفض SNR دون 0.5 عند ضجيج 5–10 µGal، ولذلك تنخفض نسبة الكشف طبيعياً وتُعرض كما هي دون تجميل.",
+    "الاختبار يُعاير عتبة ΔChi² على نصف التجارب الخالية ويقيس الإنذار الكاذب خارج العينة على النصف الآخر، ويختبر أيضاً تجويف فوكسل غير منتظم مع انجراف تكعيبي وضوضاء مترابطة مكانياً لتجنب جريمة العكس (Inverse Crime)."
+  ]
+}

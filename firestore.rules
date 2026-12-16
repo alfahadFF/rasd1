@@ -1,0 +1,220 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny everything not explicitly authorized
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Strict Single-Owner Gate: Only the sole verified owner Google account
+    function isSoleOwner() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'alfahad.fy@gmail.com';
+    }
+
+    function isValidSavedSite(data, siteId) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'siteId',
+          'locationName',
+          'lat',
+          'lng',
+          'radiusMeters',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'siteId',
+          'locationName',
+          'lat',
+          'lng',
+          'radiusMeters',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerUid is string
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.siteId is string
+        && isValidId(data.siteId)
+        && data.siteId == siteId
+        && data.locationName is string
+        && data.locationName.size() >= 1
+        && data.locationName.size() <= 200
+        && data.lat is number
+        && data.lat >= -90
+        && data.lat <= 90
+        && data.lng is number
+        && data.lng >= -180
+        && data.lng <= 180
+        && data.radiusMeters is number
+        && data.radiusMeters >= 1
+        && data.radiusMeters <= 100000
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 2000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAnalysisHistory(data, recordId) {
+      return data.keys().hasAll([
+          'ownerUid',
+          'recordId',
+          'locationName',
+          'geologicalProvince',
+          'lat',
+          'lng',
+          'radiusMeters',
+          'promptVersion',
+          'modelUsed',
+          'degradedFallback',
+          'reportJson',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'recordId',
+          'locationName',
+          'geologicalProvince',
+          'lat',
+          'lng',
+          'radiusMeters',
+          'promptVersion',
+          'modelUsed',
+          'degradedFallback',
+          'reportJson',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerUid is string
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && data.recordId is string
+        && isValidId(data.recordId)
+        && data.recordId == recordId
+        && data.locationName is string
+        && data.locationName.size() >= 1
+        && data.locationName.size() <= 200
+        && data.geologicalProvince is string
+        && data.geologicalProvince.size() >= 1
+        && data.geologicalProvince.size() <= 200
+        && data.lat is number
+        && data.lat >= -90
+        && data.lat <= 90
+        && data.lng is number
+        && data.lng >= -180
+        && data.lng <= 180
+        && data.radiusMeters is number
+        && data.radiusMeters >= 1
+        && data.radiusMeters <= 100000
+        && data.promptVersion is string
+        && data.promptVersion.size() >= 1
+        && data.promptVersion.size() <= 80
+        && data.modelUsed is string
+        && data.modelUsed.size() >= 1
+        && data.modelUsed.size() <= 80
+        && data.degradedFallback is bool
+        && data.reportJson is string
+        && data.reportJson.size() >= 2
+        && data.reportJson.size() <= 200000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /savedSites/{siteId} {
+      allow get: if isSoleOwner()
+        && isValidId(siteId)
+        && existing().ownerUid == request.auth.uid;
+
+      allow list: if isSoleOwner()
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create: if isSoleOwner()
+        && isValidId(siteId)
+        && isValidSavedSite(incoming(), siteId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSoleOwner()
+        && isValidId(siteId)
+        && isValidSavedSite(incoming(), siteId)
+        && existing().ownerUid == request.auth.uid
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().siteId == existing().siteId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'locationName',
+          'lat',
+          'lng',
+          'radiusMeters',
+          'notes',
+          'updatedAt'
+        ]);
+
+      allow delete: if isSoleOwner()
+        && isValidId(siteId)
+        && existing().ownerUid == request.auth.uid;
+    }
+
+    match /analysisHistory/{recordId} {
+      allow get: if isSoleOwner()
+        && isValidId(recordId)
+        && existing().ownerUid == request.auth.uid;
+
+      allow list: if isSoleOwner()
+        && resource.data.ownerUid == request.auth.uid;
+
+      allow create: if isSoleOwner()
+        && isValidId(recordId)
+        && isValidAnalysisHistory(incoming(), recordId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSoleOwner()
+        && isValidId(recordId)
+        && isValidAnalysisHistory(incoming(), recordId)
+        && existing().ownerUid == request.auth.uid
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().recordId == existing().recordId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'locationName',
+          'geologicalProvince',
+          'lat',
+          'lng',
+          'radiusMeters',
+          'promptVersion',
+          'modelUsed',
+          'degradedFallback',
+          'reportJson',
+          'updatedAt'
+        ]);
+
+      allow delete: if isSoleOwner()
+        && isValidId(recordId)
+        && existing().ownerUid == request.auth.uid;
+    }
+  }
+}
